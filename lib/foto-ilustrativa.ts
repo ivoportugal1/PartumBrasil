@@ -45,6 +45,7 @@ export const FOTO_ILUSTRATIVA = new Set<string>([
   "7909066558124",
   "7909066589487",
   "7909066590100",
+  "PRD00097",
 ]);
 
 export const isFotoIlustrativa = (imageCode?: string, code?: string) =>
