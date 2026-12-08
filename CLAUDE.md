@@ -27,13 +27,14 @@ Resumo do que já foi feito no site, para quem pegar o projeto daqui pra frente.
 - Produtos em `lib/products-data.json` (~7.450 itens). Lógica em `lib/products.ts`.
 - Foto de produto: `public/produtos/<codigo>.<ext>`. O `components/ProductImage.tsx` tenta nesta ordem: `webp`, `jpg`, `jpeg`, `png`. Por isso tudo deve ficar em **WebP**.
 - Imagens sempre hospedadas no próprio site. **Nunca** apontar para imagem de site de fornecedor.
-- A chave para achar foto é o **número do CA**, que vem escrito no nome do produto. Um CA cobre todos os tamanhos e cores do mesmo modelo.
-- Regra do Ivo: se o produto só muda tamanho ou cor, **pode repetir a mesma foto**.
+- O **número do CA** (escrito no nome do produto) ajuda a achar a foto, mas **um CA pode cobrir modelos, cores e fechamentos diferentes** (ex.: CA 42742 da Idol = botina nobuck velcro preta, cadarço preta e cadarço café). A foto vale por **chave** (imageCode ou code), nunca pela CA inteira.
+- Regra do Ivo (corrigida em 08/12/2026): a foto tem que bater com a descrição de cada produto: modelo, cor e fechamento (velcro, cadarço, elástico). Só pode repetir a mesma foto entre **tamanhos** do mesmo produto. Se só existir foto de outra cor do mesmo modelo, use-a, mas coloque a chave em `lib/foto-ilustrativa.ts`.
+- Antes de publicar, **olhe cada foto**: loja VTEX sem foto devolve a própria logo como imagem (a Todimo devolveu a logo "TD" para 15 produtos). Fotos idênticas em produtos de marcas diferentes são sinal disso.
 
 #### Scripts de fotos (rodam no PC do Ivo, precisam de internet)
 
 1. `python buscar-fotos.py --aplicar fotos-XXX.txt --inseguro`
-   Arquivo com linhas `CA;url`. Baixa cada foto uma vez e grava uma cópia para cada produto daquele CA.
+   Arquivo com linhas `CHAVE;url`. Use a **chave do produto**, não o CA: com o CA o script grava a mesma foto em todos os produtos daquele CA, inclusive de outra cor ou modelo.
 2. `python scripts/remover-fundo-tudo.py`
    Remove o fundo de todas as imagens da pasta (rembg). O `REMOVER-FUNDO.bat` antigo só pega arquivo **novo**, não usar para lote.
 3. `python scripts/png-para-webp.py`
@@ -43,7 +44,8 @@ Resumo do que já foi feito no site, para quem pegar o projeto daqui pra frente.
 #### Onde achar fotos
 
 - Melhor fonte: lojas de EPI que colocam o CA no endereço do produto. A `novaopcaoepi.com.br` (Loja Integrada, sitemap em `/sitemap/product-N.xml`) rendeu 65 CAs de uma vez. Casar o CA do endereço com o CA do nome do produto.
-- Becos sem saída já testados: site da Worker (catálogo em PDF folheável), Nove54, Idol e Bootbras (sem site), Crival (site quebrado), bracol.pro (bloqueia).
+- A Idol tem site oficial com foto de cada modelo: `calcadosidol.com.br/produtos-detalhes/<id>/<nome>` (ids de 1 a ~60). A Frontiere EPI (`frontiereepi.com.br/wp-json/wc/store/v1/products?search=<marca>`) lista nome, cor e foto de cada anúncio.
+- Becos sem saída já testados: site da Worker (catálogo em PDF folheável), Nove54 e Bootbras (sem site), Crival (site quebrado), bracol.pro (bloqueia), Loja do Mecânico (firewall), Mininco (avisa que as imagens são ilustrativas).
 - **Pendente:** ~90 CAs grandes ainda sem foto (~700 produtos). Os maiores: Kala CA 30258 (22 produtos), Vonder 37285 (18), Worker 39940/39184/26835, Rhino 48539, Bootbras 48021, AgroIndustria 49423, Crival 40099.
 - CA 36026 (Innpro) falhava por causa de travessão (–) na URL; resolvido: `buscar-fotos.py` agora codifica a URL antes de baixar.
 
