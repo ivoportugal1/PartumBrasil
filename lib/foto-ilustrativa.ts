@@ -4,7 +4,6 @@
    daqui quando a foto correta for colocada em public/produtos. */
 export const FOTO_ILUSTRATIVA = new Set<string>([
   "7894854096103",
-  "7898575178933",
   "7899619609130",
   "7899885110033",
   "7899009048365",
@@ -35,7 +34,6 @@ export const FOTO_ILUSTRATIVA = new Set<string>([
   "7893946535582",
   "7899956606557",
   "341621",
-  "VIC5612000CZ",
   "7898606604417",
   "7898606604288",
   "7890839894627",
