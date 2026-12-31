@@ -1,97 +1,74 @@
 import Link from "next/link";
 import { allProducts } from "@/lib/products";
+import NovidadePainel, { type Novidade } from "./NovidadePainel";
 import { IconArrowRight } from "./icons";
 
-/* Lançamentos exibidos na home. ca = número do CA, que também é o nome da
-   foto em public/produtos/<ca>.webp e o imageCode do produto no catálogo. */
-const NOVIDADES = [
+/* Lançamentos exibidos na home. codigo = code do produto em
+   lib/products-data.json. As fotos ficam em public/novidades, sem fundo, e a
+   primeira de cada lista é a que abre no painel. */
+const NOVIDADES: (Omit<Novidade, "produto"> & { codigo: string })[] = [
   {
-    ca: "45485",
-    titulo: "Botina Bidensidade",
-    sub: "Com cadarço e bico de PVC",
-    detalhe: "Nobuck marrom",
-    tags: ["Solado antiderrapante", "Bico de PVC"],
+    codigo: "E-LITE-BOPE",
+    marca: "Guartelá",
+    fundo: "BOPE",
+    titulo: "Coturno E-Lite Bope",
+    cor: "Preto",
+    texto: "Coturno tático para patrulha, escalada rápida e operações de alta mobilidade.",
+    destaques: ["Microfibra S1 com nylon técnico", "Língua em Cordura", "Solado de borracha costurado", "Forro de secagem rápida"],
+    fotos: [
+      { src: "/novidades/bope-1.webp", vista: "vista lateral" },
+      { src: "/novidades/bope-2.webp", vista: "vista frontal" },
+      { src: "/novidades/bope-3.webp", vista: "par visto de trás" },
+      { src: "/novidades/bope-4.webp", vista: "solado" },
+    ],
+    tom: "escuro",
   },
   {
-    ca: "49230",
-    titulo: "Botina Microfibra",
-    sub: "Eletricista 500 V",
-    detalhe: "Bico de composite",
-    tags: ["Proteção elétrica 500 V", "Palmilha antiperfuro"],
-  },
-  {
-    ca: "45374",
-    titulo: "Botina Londrina",
-    sub: "Bidensidade com bico de PVC",
-    detalhe: "Nobuck marrom",
-    tags: ["Solado bidensidade", "Bico de PVC"],
+    codigo: "45509",
+    marca: "Delta Plus",
+    ca: "45509",
+    fundo: "MACAÉ",
+    titulo: "Bota Macaé",
+    cor: "Preta",
+    texto: "Bota de segurança em couro, com fechamento em velcro para calçar e ajustar rápido.",
+    destaques: ["Bico de composite", "Fechamento em velcro", "Solado bidensidade", "Cabedal em couro"],
+    fotos: [
+      { src: "/novidades/macae-1.webp", vista: "vista frontal" },
+      { src: "/novidades/macae-2.webp", vista: "vista lateral" },
+      { src: "/novidades/macae-3.webp", vista: "par visto de trás" },
+      { src: "/novidades/macae-4.webp", vista: "solado" },
+    ],
+    tom: "claro",
   },
 ];
 
 export default function Novidades() {
-  const itens = NOVIDADES.map((n) => ({
-    ...n,
-    produto: allProducts.find((p) => p.imageCode === n.ca),
-  }));
+  const itens = NOVIDADES.flatMap(({ codigo, ...n }) => {
+    const produto = allProducts.find((p) => p.code === codigo);
+    return produto ? [{ ...n, produto }] : [];
+  });
 
   return (
-    <section id="novidades" className="border-y border-line bg-surface py-20 lg:py-24">
+    <section id="novidades" className="overflow-hidden bg-ink py-20 lg:py-24">
       <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-14">
-          <div className="lg:pt-2">
-            <p className="eyebrow">Lançamentos</p>
-            <h2 className="h-section mt-3">Novas botinas Delta Plus</h2>
-            <p className="mt-4 max-w-sm leading-relaxed text-muted">
-              Três modelos que chegaram ao catálogo, todos com CA. Consulte numeração e
-              disponibilidade com a equipe comercial.
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl">
+              Acabaram de chegar
+            </h2>
+            <p className="mt-4 max-w-lg leading-relaxed text-white/75">
+              Dois calçados novos no catálogo: o coturno tático da Guartelá e a bota de segurança da Delta Plus.
             </p>
-            <Link href="/produtos/calcados" className="btn-link mt-6">
-              Ver todos os calçados <IconArrowRight size={16} />
-            </Link>
           </div>
+          <Link href="/produtos/calcados" className="btn-ghost-dark self-start md:self-auto">
+            Ver todos os calçados <IconArrowRight size={16} />
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {itens.map(({ ca, titulo, sub, detalhe, tags, produto }) => {
-              const href = produto ? `/produtos/calcados/${produto.slug}` : "/produtos/calcados";
-              return (
-                <Link
-                  key={ca}
-                  href={href}
-                  className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-[border-color,box-shadow] hover:border-accent/50 hover:shadow-[0_10px_30px_rgba(11,34,64,0.08)]"
-                >
-                  <div className="relative flex aspect-[4/3] items-center justify-center bg-white p-5">
-                    <span className="absolute left-3 top-3 rounded bg-ink px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                      Novo
-                    </span>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/produtos/${ca}.webp`}
-                      alt={`${titulo} ${sub}, CA ${ca}`}
-                      loading="lazy"
-                      className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col border-t border-line p-4">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-semibold uppercase tracking-wider text-primary">Delta Plus</span>
-                      <span className="font-mono text-muted">CA {ca}</span>
-                    </div>
-                    <h3 className="mt-2 font-display text-base font-bold leading-snug text-ink">{titulo}</h3>
-                    <p className="mt-0.5 text-sm text-muted">
-                      {sub} · {detalhe}
-                    </p>
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {tags.map((t) => (
-                        <li key={t} className="rounded bg-sky px-2 py-0.5 text-[11px] font-medium text-primary">
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          {itens.map((n) => (
+            <NovidadePainel key={n.produto.id} item={n} />
+          ))}
         </div>
       </div>
     </section>

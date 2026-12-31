@@ -70945,5 +70945,25 @@
     "baseName": "botina bidensidade londrina nobuck marrom bico pvc ca 45374 delta plus",
     "imageCode": "45374",
     "brand": "Delta Plus"
+  },
+  {
+    "id": "7457",
+    "code": "E-LITE-BOPE",
+    "name": "Coturno E-Lite Bope preto microfibra e nylon Guartelá",
+    "category": "calcados",
+    "slug": "coturno-e-lite-bope-preto-microfibra-e-nylon-guartela",
+    "baseName": "coturno e lite bope preto microfibra e nylon guartela",
+    "imageCode": "E-LITE-BOPE",
+    "brand": "Guartelá"
+  },
+  {
+    "id": "7458",
+    "code": "45509",
+    "name": "Bota Macae SB SRC couro preta velcro bico composite CA 45509 Delta Plus",
+    "category": "calcados",
+    "slug": "bota-macae-sb-src-couro-preta-velcro-bico-composite-ca-45509-delta-plus",
+    "baseName": "bota macae sb src couro preta velcro bico composite ca 45509 delta plus",
+    "imageCode": "45509",
+    "brand": "Delta Plus"
   }
 ]
