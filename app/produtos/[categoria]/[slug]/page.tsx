@@ -38,7 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ categoria
     p.name,
     marca ? `Marca ${marca}.` : "",
     ca ? `CA ${ca}.` : "",
-    `Código ${p.code}. Solicite orçamento na Partum Brasil.`,
+    p.code ? `Código ${p.code}.` : "",
+    "Solicite orçamento na Partum Brasil.",
   ].filter(Boolean).join(" ");
   const img = hasPhoto(p) ? `/produtos/${photoKey(p)}.webp` : undefined;
   return {
@@ -64,7 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
   const msg = [
     "Olá! Gostaria de um orçamento deste produto:",
     product.name,
-    `Código: ${product.code}`,
+    product.code ? `Código: ${product.code}` : "",
     marca ? `Marca: ${marca}` : "",
     url,
   ].filter(Boolean).join("\n");
@@ -121,7 +122,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
               )}
 
               <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
-                <Row term="Código" value={<span className="font-mono">{product.code}</span>} />
+                {product.code && <Row term="Código" value={<span className="font-mono">{product.code}</span>} />}
                 {marca && <Row term="Marca" value={marca} />}
                 <Row term="Categoria" value={categoriaNome} />
                 {ca && (
@@ -143,7 +144,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
                   <IconWhatsApp size={18} /> Consultar pelo WhatsApp
                 </a>
                 <p className="text-center text-xs text-muted">
-                  Preço sob consulta. A mensagem do WhatsApp já vai com o nome, o código e o link deste produto.
+                  Preço sob consulta. A mensagem do WhatsApp já vai com o nome{product.code ? ", o código" : ""} e o link deste produto.
                 </p>
               </div>
 

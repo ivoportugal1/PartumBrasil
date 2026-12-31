@@ -22,6 +22,7 @@ export type SimpleProduct = {
   slug: string;
   name: string;
   category: string;
+  /* Vazio = produto ainda sem código: o site não mostra o campo. */
   code: string;
   imageCode?: string;
   brand?: string;

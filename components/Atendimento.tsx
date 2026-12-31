@@ -102,7 +102,7 @@ function montarMensagem(a: Answers, itens: CartItem[]) {
   if (a.lista && itens.length) {
     linhas.push("Gostaria de um orçamento destes itens:");
     itens.slice(0, MAX_ITENS_NA_MENSAGEM).forEach((i) => {
-      linhas.push(`• ${i.quantity}x ${i.product.name} (cód. ${i.product.code})`);
+      linhas.push(`• ${i.quantity}x ${i.product.name}${i.product.code ? ` (cód. ${i.product.code})` : ""}`);
     });
     if (itens.length > MAX_ITENS_NA_MENSAGEM) {
       linhas.push(`• e mais ${itens.length - MAX_ITENS_NA_MENSAGEM} itens da minha lista`);

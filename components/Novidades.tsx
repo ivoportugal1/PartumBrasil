@@ -3,7 +3,7 @@ import { allProducts } from "@/lib/products";
 import NovidadePainel, { type Novidade } from "./NovidadePainel";
 import { IconArrowRight } from "./icons";
 
-/* Lançamentos exibidos na home. codigo = code do produto em
+/* Lançamentos exibidos na home. codigo = imageCode do produto em
    lib/products-data.json. As fotos ficam em public/novidades, sem fundo, e a
    primeira de cada lista é a que abre no painel. */
 const NOVIDADES: (Omit<Novidade, "produto"> & { codigo: string })[] = [
@@ -44,7 +44,7 @@ const NOVIDADES: (Omit<Novidade, "produto"> & { codigo: string })[] = [
 
 export default function Novidades() {
   const itens = NOVIDADES.flatMap(({ codigo, ...n }) => {
-    const produto = allProducts.find((p) => p.code === codigo);
+    const produto = allProducts.find((p) => p.imageCode === codigo);
     return produto ? [{ ...n, produto }] : [];
   });
 

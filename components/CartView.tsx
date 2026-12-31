@@ -26,7 +26,7 @@ export default function CartView() {
       items: items.map(({ product, quantity }) => ({
         name: product.name,
         brand: product.brand || "-",
-        ca: product.code,
+        ca: product.code || "sem código",
         quantity,
       })),
     };
@@ -46,7 +46,7 @@ export default function CartView() {
 
   const resumoWhats = [
     "Olá! Gostaria de um orçamento destes itens:",
-    ...items.map(({ product, quantity }) => `• ${quantity}x ${product.name} (cód. ${product.code})`),
+    ...items.map(({ product, quantity }) => `• ${quantity}x ${product.name}${product.code ? ` (cód. ${product.code})` : ""}`),
   ].join("\n");
 
   return (
@@ -96,7 +96,7 @@ export default function CartView() {
                         <Link href={`/produtos/${product.category}/${product.slug}`} className="line-clamp-2 text-sm font-medium text-ink hover:text-accent">
                           {product.name}
                         </Link>
-                        <p className="mt-0.5 font-mono text-xs text-muted">Cód. {product.code}</p>
+                        {product.code && <p className="mt-0.5 font-mono text-xs text-muted">Cód. {product.code}</p>}
                       </div>
                       <div className="flex shrink-0 items-center gap-1" role="group" aria-label={`Quantidade de ${product.name}`}>
                         <button onClick={() => updateQty(product.id, quantity - 1)} className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-graphite hover:border-accent hover:text-accent" aria-label="Diminuir">

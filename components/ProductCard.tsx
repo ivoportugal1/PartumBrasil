@@ -31,7 +31,7 @@ export default function ProductCard({ product, brand }: { product: SimpleProduct
             {product.name}
           </Link>
         </h3>
-        <p className="mt-2 truncate font-mono text-[11px] text-muted">Cód. {product.code}</p>
+        {product.code && <p className="mt-2 truncate font-mono text-[11px] text-muted">Cód. {product.code}</p>}
         <div className="relative z-10 mt-3">
           <AddToCartButton product={product} variant="subtle" />
         </div>
